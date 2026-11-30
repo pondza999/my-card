@@ -44,7 +44,7 @@
             overflow-x: hidden;
         }
 
-        /* ---------- Splash Screen (แบบกระชับ 0.5 วินาทีสำหรับ Preview) ---------- */
+        /* ---------- Splash Screen ---------- */
         #splashScreen {
             position: fixed;
             top: 0;
@@ -59,25 +59,25 @@
             z-index: 9999;
             padding: 20px;
             text-align: center;
-            transition: opacity 0.45s ease, visibility 0.45s ease;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
         }
 
         .splash-text {
             color: #ffffff;
-            font-size: clamp(1.3rem, 4vw, 2rem);
+            font-size: clamp(1.4rem, 4vw, 2.2rem);
             font-weight: 700;
             letter-spacing: 1.5px;
             opacity: 0;
-            transform: translateY(12px);
-            animation: fadeInUp 0.35s ease forwards 0.05s;
+            transform: translateY(20px);
+            animation: fadeInUp 1s ease forwards 0.2s;
         }
 
         .splash-sub {
             color: #94a3b8;
-            font-size: 0.9rem;
-            margin-top: 6px;
+            font-size: 0.95rem;
+            margin-top: 8px;
             opacity: 0;
-            animation: fadeInUp 0.35s ease forwards 0.15s;
+            animation: fadeInUp 1s ease forwards 0.5s;
         }
 
         @keyframes fadeInUp {
@@ -89,7 +89,7 @@
             visibility: hidden !important;
         }
 
-        /* ---------- Main Container ---------- */
+        /* ---------- Main ---------- */
         .container {
             width: 100%;
             max-width: 560px;
@@ -100,13 +100,7 @@
             border: 1px solid var(--border);
             opacity: 0;
             transform: scale(0.96);
-            transition: opacity 0.45s ease, transform 0.35s ease, box-shadow 0.35s ease;
-        }
-
-        @media (max-width: 480px) {
-            .container {
-                padding: 24px 18px;
-            }
+            transition: opacity 0.6s ease, transform 0.4s ease, box-shadow 0.4s ease;
         }
 
         .container.show {
@@ -133,7 +127,6 @@
         .header p {
             font-size: 0.875rem;
             color: var(--text-muted);
-            line-height: 1.5;
         }
 
         .status-badge {
@@ -150,9 +143,14 @@
             transition: all 0.3s ease;
         }
 
-        .status-badge.connected {
-            background-color: var(--success-bg);
-            color: var(--success-text);
+        .status-badge.connecting { background-color: #f1f5f9; color: var(--text-muted); }
+        .status-badge.connected { background-color: var(--success-bg); color: var(--success-text); }
+        .status-badge.disconnected { 
+            background-color: var(--danger-bg); 
+            color: var(--danger-text); 
+            border-radius: 16px; 
+            text-align: center; 
+            line-height: 1.6; 
         }
 
         .status-dot {
@@ -161,6 +159,9 @@
             border-radius: 50%;
             background-color: currentColor;
             flex-shrink: 0;
+        }
+
+        .status-badge.connected .status-dot {
             animation: pulse 1.6s infinite;
         }
 
@@ -170,17 +171,25 @@
             100% { box-shadow: 0 0 0 0 rgba(21, 128, 61, 0); }
         }
 
-        /* ---------- ปุ่มเครื่องมือด้านบน ---------- */
+        .cmd-box {
+            display: inline-block;
+            background: rgba(185, 28, 28, 0.1);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            margin-top: 4px;
+        }
+
+        /* ---------- ปุ่มต่างๆ ---------- */
         .toolbar {
             display: flex;
-            flex-wrap: wrap;
             gap: 10px;
             margin-bottom: 20px;
         }
 
         .btn {
             flex: 1;
-            min-width: fit-content;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -190,11 +199,10 @@
             border: 1px solid var(--border);
             background: #ffffff;
             color: var(--text-main);
-            font-size: 0.875rem;
+            font-size: 0.9rem;
             font-weight: 500;
             cursor: pointer;
             transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-            user-select: none;
         }
 
         .btn:hover:not(:disabled) {
@@ -207,26 +215,9 @@
             box-shadow: none;
         }
 
-        .btn-simulate {
-            background: var(--primary);
-            border-color: var(--primary);
-            color: #ffffff;
-        }
-
-        .btn-simulate:hover {
-            background: var(--primary-hover);
-            border-color: var(--primary-hover);
-            box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.45);
-        }
-
-        .btn-clear {
-            background: #f1f5f9;
-            border-color: #cbd5e1;
-            color: #334155;
-        }
-
-        .btn-clear:hover {
-            background: #e2e8f0;
+        .btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
         }
 
         .btn.copied {
@@ -235,16 +226,6 @@
             color: var(--success-text);
         }
 
-        .btn-refresh:hover .refresh-icon {
-            transform: rotate(180deg);
-        }
-
-        .refresh-icon {
-            display: inline-block;
-            transition: transform 0.4s ease;
-        }
-
-        /* ---------- แถบสถานะบันทึกอัตโนมัติ ---------- */
         .auto-save-bar {
             display: flex;
             align-items: center;
@@ -270,6 +251,12 @@
             border: 1px solid #86efac;
         }
 
+        .auto-save-bar.error {
+            background: var(--danger-bg);
+            color: var(--danger-text);
+            border: 1px solid #fca5a5;
+        }
+
         .btn-retry {
             flex: 0 0 auto;
             padding: 6px 12px;
@@ -278,12 +265,21 @@
             background: #ffffff;
         }
 
+        .btn-refresh:hover .refresh-icon {
+            transform: rotate(180deg);
+        }
+
+        .refresh-icon {
+            display: inline-block;
+            transition: transform 0.4s ease;
+        }
+
         /* ---------- ข้อมูลบัตร ---------- */
         .card-data {
             display: flex;
             flex-direction: column;
             gap: 14px;
-            animation: fadeIn 0.4s ease;
+            animation: fadeIn 0.5s ease;
         }
 
         @keyframes fadeIn {
@@ -325,7 +321,7 @@
 
         .field-value {
             flex: 1;
-            font-size: 0.98rem;
+            font-size: 1rem;
             font-weight: 500;
             color: var(--text-main);
             background: #f8fafc;
@@ -347,7 +343,7 @@
         }
 
         .field-value.highlight {
-            font-size: 1.12rem;
+            font-size: 1.15rem;
             font-weight: 600;
             color: var(--primary);
             background: #eff6ff;
@@ -364,7 +360,7 @@
 
         .placeholder-state {
             text-align: center;
-            padding: 40px 16px;
+            padding: 36px 16px;
             color: var(--text-muted);
             font-size: 0.95rem;
             border: 2px dashed var(--border);
@@ -388,12 +384,6 @@
             transform: translateY(-6px) scale(1.1);
         }
 
-        .placeholder-hint {
-            font-size: 0.8rem;
-            color: #94a3b8;
-            margin-top: 6px;
-        }
-
         .footer-credit {
             text-align: center;
             margin-top: 28px;
@@ -404,7 +394,7 @@
             font-weight: 500;
         }
 
-        /* Toast แจ้งเตือนด้านล่าง */
+        /* Toast */
         #toast {
             position: fixed;
             bottom: 28px;
@@ -419,8 +409,6 @@
             pointer-events: none;
             transition: all 0.3s ease;
             z-index: 10000;
-            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
-            white-space: nowrap;
         }
 
         #toast.show {
@@ -432,7 +420,7 @@
 <body>
 
     <div id="splashScreen">
-        <div class="splash-text">⚡ Powered by POND</div>
+        <div class="splash-text">⚡ Powered by POND ติดต่อ pond9999@tuta.io</div>
         <div class="splash-sub">Smart Card Reader System</div>
     </div>
 
@@ -442,14 +430,12 @@
             <p>เสียบบัตรประชาชนเข้ากับเครื่องอ่านเพื่อดึงข้อมูลและบันทึกอัตโนมัติ</p>
         </div>
 
-        <div id="statusBadge" class="status-badge connected">
+        <div id="statusBadge" class="status-badge connecting">
             <span class="status-dot"></span>
-            <span id="statusText">พร้อมใช้งาน (รอการเสียบบัตร)</span>
+            <span id="statusText">กำลังเชื่อมต่อระบบ...</span>
         </div>
 
         <div class="toolbar">
-            <button class="btn btn-simulate" id="simulateBtn">💳 ทดลองเสียบบัตรประชาชน</button>
-            <button class="btn btn-clear" id="clearBtn" style="display: none;">🧹 ล้างข้อมูล</button>
             <button class="btn btn-refresh" id="refreshBtn"><span class="refresh-icon">🔄</span> รีเฟรชหน้า</button>
         </div>
 
@@ -457,7 +443,6 @@
             <div class="placeholder-state">
                 <span class="placeholder-icon">💳</span>
                 กรุณาเสียบบัตรประชาชนเข้ากับเครื่องอ่าน
-                <div class="placeholder-hint">(กดปุ่ม "💳 ทดลองเสียบบัตรประชาชน" ด้านบนเพื่อดูตัวอย่างการแสดงผล)</div>
             </div>
         </div>
 
@@ -469,33 +454,27 @@
     <div id="toast"></div>
 
     <script>
-        // แสดงหน้าหลักอย่างรวดเร็ว (0.5 วินาที) สำหรับหน้า Preview
+        const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbz5vY3EpPdO5pwofgF4JzFu1LG0-dHAkzjGC6RBGIg9Tt2sG76ab9auSR73LiPZCryyVg/exec';
+
+        // ---------- Splash ----------
         window.addEventListener('load', () => {
             setTimeout(() => {
                 document.getElementById('splashScreen').classList.add('splash-hide');
                 document.getElementById('mainContainer').classList.add('show');
-            }, 500);
+                document.body.style.overflow = 'auto';
+            }, 2000);
         });
 
+        // ---------- Helpers ----------
+        const statusBadge = document.getElementById('statusBadge');
         const statusText = document.getElementById('statusText');
         const contentArea = document.getElementById('contentArea');
-        const simulateBtn = document.getElementById('simulateBtn');
-        const clearBtn = document.getElementById('clearBtn');
         const refreshBtn = document.getElementById('refreshBtn');
         const toastEl = document.getElementById('toast');
 
         let currentFields = [];
-        let saveSimulationTimer = null;
-        let toastTimer = null;
-
-        // ข้อมูลจำลองตามตัวอย่าง
-        const MOCK_CARD_DATA = {
-            cid: '1 5799 00123 45 6',
-            nameTh: 'นายธเนศพล โสภาอินทร์',
-            nameEn: 'MR. TANESPON SOPAIN',
-            dob: '5 มกราคม 2545',
-            address: '99/9 หมู่ 1 ตำบลรอบเวียง อำเภอเมืองเชียงราย จังหวัดเชียงราย 57000'
-        };
+        let latestCardPayload = null;
+        let lastSavedSignature = '';
 
         function escapeHtml(str) {
             return String(str ?? '').replace(/[&<>"']/g, c => ({
@@ -503,14 +482,12 @@
             }[c]));
         }
 
-        // ตัดคำนำหน้าชื่อ (ไทย)
         function stripThaiPrefix(name) {
             let s = String(name ?? '').replace(/#+/g, ' ').replace(/\s+/g, ' ').trim();
             s = s.replace(/^(นางสาว|น\.ส\.|นาง|นาย|เด็กชาย|เด็กหญิง|ด\.ช\.|ด\.ญ\.)\s*/, '');
             return s.trim();
         }
 
-        // แยกชื่อจริง และ นามสกุล (อังกฤษ)
         function splitEnName(name) {
             let s = String(name ?? '').replace(/#+/g, ' ').replace(/\s+/g, ' ').trim();
             s = s.replace(/^(Mr|Mrs|Miss|Ms|Master|Mstr)\.?\s+/i, '').trim();
@@ -522,14 +499,13 @@
             return { firstName, lastName };
         }
 
-        // คัดลอกข้อความลงคลิปบอร์ด
         async function copyText(text) {
             try {
                 if (navigator.clipboard && window.isSecureContext) {
                     await navigator.clipboard.writeText(text);
                     return true;
                 }
-                throw new Error('fallback');
+                throw new Error('no clipboard api');
             } catch (e) {
                 const ta = document.createElement('textarea');
                 ta.value = text;
@@ -544,11 +520,12 @@
             }
         }
 
+        let toastTimer;
         function showToast(msg) {
             toastEl.textContent = msg;
             toastEl.classList.add('show');
             clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2000);
+            toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
         }
 
         function flashButton(btn, doneText) {
@@ -561,33 +538,77 @@
             }, 1200);
         }
 
-        // จำลองสถานะบันทึกอัตโนมัติลง Google Sheets
-        function simulateAutoSave() {
+        // ---------- บันทึกลง Google Sheets อัตโนมัติ (แบบ URLSearchParams) ----------
+        async function autoSaveToGoogleSheet(force = false) {
+            if (!latestCardPayload) return;
+
             const statusBar = document.getElementById('autoSaveBar');
             const statusMsg = document.getElementById('autoSaveMsg');
             const retryBtn = document.getElementById('retrySaveBtn');
-            if (!statusBar) return;
 
-            clearTimeout(saveSimulationTimer);
+            const signature = `${latestCardPayload.cid}|${latestCardPayload.nameTh}`;
+            if (!force && signature === lastSavedSignature) {
+                statusBar.className = 'auto-save-bar saved';
+                statusMsg.textContent = '✅ บันทึกลง Google Sheets อัตโนมัติแล้ว';
+                retryBtn.style.display = 'inline-flex';
+                return;
+            }
+
             statusBar.className = 'auto-save-bar saving';
             statusMsg.textContent = '⏳ กำลังบันทึกลง Google Sheets อัตโนมัติ...';
             retryBtn.style.display = 'none';
 
-            saveSimulationTimer = setTimeout(() => {
+            const formData = new URLSearchParams();
+            formData.append('cid', latestCardPayload.cid);
+            formData.append('nameTh', latestCardPayload.nameTh);
+            formData.append('firstNameEn', latestCardPayload.firstNameEn);
+            formData.append('lastNameEn', latestCardPayload.lastNameEn);
+            formData.append('dob', latestCardPayload.dob);
+            formData.append('address', latestCardPayload.address);
+
+            try {
+                await fetch(GOOGLE_SHEET_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    },
+                    body: formData.toString()
+                });
+
+                lastSavedSignature = signature;
                 statusBar.className = 'auto-save-bar saved';
                 statusMsg.textContent = '✅ บันทึกลง Google Sheets อัตโนมัติเรียบร้อย';
                 retryBtn.style.display = 'inline-flex';
                 showToast('📊 บันทึกลง Google Sheets อัตโนมัติแล้ว');
-            }, 900);
+            } catch (err) {
+                console.error(err);
+                statusBar.className = 'auto-save-bar error';
+                statusMsg.textContent = '❌ บันทึกอัตโนมัติไม่สำเร็จ';
+                retryBtn.style.display = 'inline-flex';
+                showToast('❌ บันทึกลง Google Sheets ไม่สำเร็จ');
+            }
         }
 
-        // แสดงผลข้อมูลบัตร
+        // ---------- ปุ่มรีเฟรช ----------
+        refreshBtn.addEventListener('click', () => location.reload());
+
+        // ---------- แสดงข้อมูล ----------
         function renderCard(data) {
             const cid = data.cid || '-';
             const nameTh = stripThaiPrefix(data.nameTh) || '-';
             const enName = splitEnName(data.nameEn);
             const dob = data.dob || '-';
             const address = data.address || '-';
+
+            latestCardPayload = {
+                cid,
+                nameTh,
+                firstNameEn: enName.firstName,
+                lastNameEn: enName.lastName,
+                dob,
+                address
+            };
 
             currentFields = [
                 { label: 'เลขประจำตัวประชาชน', value: cid, highlight: true },
@@ -611,9 +632,6 @@
                 `;
             };
 
-            statusText.textContent = 'อ่านข้อมูลบัตรสำเร็จ';
-            clearBtn.style.display = 'inline-flex';
-
             contentArea.innerHTML = `
                 <div class="card-data">
                     ${renderField(0)}
@@ -625,7 +643,7 @@
                     ${renderField(4)}
                     ${renderField(5)}
                     <div class="auto-save-bar saving" id="autoSaveBar">
-                        <span id="autoSaveMsg">⏳ กำลังบันทึกลง Google Sheets อัตโนมัติ...</span>
+                        <span id="autoSaveMsg">⏳ กำลังเตรียมบันทึกข้อมูล...</span>
                         <button class="btn btn-retry" id="retrySaveBtn" style="display: none;">🔄 บันทึกซ้ำ</button>
                     </div>
                 </div>
@@ -645,40 +663,66 @@
             });
 
             document.getElementById('retrySaveBtn').addEventListener('click', () => {
-                simulateAutoSave();
+                autoSaveToGoogleSheet(true);
             });
 
-            simulateAutoSave();
+            autoSaveToGoogleSheet(false);
         }
 
-        // ล้างข้อมูลกลับสู่หน้าจอรอเสียบบัตร
-        function resetToWaitingState() {
-            clearTimeout(saveSimulationTimer);
-            currentFields = [];
-            statusText.textContent = 'พร้อมใช้งาน (รอการเสียบบัตร)';
-            clearBtn.style.display = 'none';
-            contentArea.innerHTML = `
-                <div class="placeholder-state">
-                    <span class="placeholder-icon">💳</span>
-                    กรุณาเสียบบัตรประชาชนเข้ากับเครื่องอ่าน
-                    <div class="placeholder-hint">(กดปุ่ม "💳 ทดลองเสียบบัตรประชาชน" ด้านบนเพื่อดูตัวอย่างการแสดงผล)</div>
-                </div>
-            `;
+        // ---------- WebSocket ----------
+        let reconnectTimer = null;
+
+        function connectWebSocket() {
+            const ws = new WebSocket('ws://localhost:8080');
+
+            ws.onopen = () => {
+                clearTimeout(reconnectTimer);
+                statusBadge.className = 'status-badge connected';
+                statusText.textContent = 'พร้อมใช้งาน (รอการเสียบบัตร)';
+                if (currentFields.length === 0) {
+                    contentArea.innerHTML = `
+                        <div class="placeholder-state">
+                            <span class="placeholder-icon">💳</span>
+                            กรุณาเสียบบัตรประชาชนเข้ากับเครื่องอ่าน
+                        </div>
+                    `;
+                }
+            };
+
+            ws.onmessage = (event) => {
+                try {
+                    const response = JSON.parse(event.data);
+                    if (response.status === 'success') {
+                        renderCard(response.data);
+                    }
+                } catch (err) {
+                    console.error('Invalid JSON from WebSocket:', err);
+                }
+            };
+
+            ws.onclose = () => {
+                statusBadge.className = 'status-badge disconnected';
+                statusText.innerHTML = `
+                    <div>
+                        ตัดการเชื่อมต่อ โปรดเปิดโปรแกรม Terminal พิมพ์<br>
+                        <span class="cmd-box">cd ~/Desktop/my-card && node read.js</span>
+                    </div>
+                `;
+                currentFields = [];
+                latestCardPayload = null;
+                lastSavedSignature = '';
+                contentArea.innerHTML = `
+                    <div class="placeholder-state">
+                        <span class="placeholder-icon">⚠️</span>
+                        ไม่สามารถเชื่อมต่อกับเครื่องอ่านบัตรได้ (กำลังลองเชื่อมต่อใหม่...)
+                    </div>
+                `;
+                clearTimeout(reconnectTimer);
+                reconnectTimer = setTimeout(connectWebSocket, 3000);
+            };
         }
 
-        simulateBtn.addEventListener('click', () => {
-            renderCard(MOCK_CARD_DATA);
-        });
-
-        clearBtn.addEventListener('click', () => {
-            resetToWaitingState();
-            showToast('ล้างข้อมูลเรียบร้อยแล้ว');
-        });
-
-        refreshBtn.addEventListener('click', () => {
-            resetToWaitingState();
-            showToast('รีเฟรชหน้าจอเรียบร้อยแล้ว');
-        });
+        connectWebSocket();
     </script>
 </body>
 </html>
